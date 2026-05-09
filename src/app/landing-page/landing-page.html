@@ -1,0 +1,40 @@
+<div class="landing">
+  <!-- Animated background particles -->
+  <div class="bg-layer">
+    <div class="star" *ngFor="let s of stars" [style.left.%]="s.x" [style.top.%]="s.y" [style.animationDelay]="s.delay"></div>
+  </div>
+
+  <div class="emblem">
+    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="40,4 52,28 78,32 59,50 64,76 40,63 16,76 21,50 2,32 28,28" fill="none" stroke="#FFD700" stroke-width="2"/>
+      <polygon points="40,16 48,30 64,33 52,44 55,60 40,52 25,60 28,44 16,33 32,30" fill="rgba(255,215,0,0.08)" stroke="#FFD700" stroke-width="1"/>
+      <text x="40" y="46" text-anchor="middle" fill="#FFD700" font-size="20" font-family="Bebas Neue">A</text>
+    </svg>
+  </div>
+
+  <div class="content">
+    <p class="sub-label">SISTEMA DE MONITORAMENTO</p>
+    <h1 class="title">ACADEMIA<br><span>DE HERÓIS</span></h1>
+    <p class="tagline">O destino dos grandes começa aqui.<br>Junte-se à maior rede de vigilância e registro de super-humanos do mundo.</p>
+
+    <div class="cta-group">
+      <a class="btn btn-primary" routerLink="/register">
+        <span class="btn-icon">⚡</span>
+        ALISTAMENTO
+      </a>
+      <a class="btn btn-secondary" routerLink="/login">
+        ACESSO RESTRITO
+      </a>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-item"><span class="val">147</span><span class="lbl">Heróis Ativos</span></div>
+      <div class="divider"></div>
+      <div class="stat-item"><span class="val">3</span><span class="lbl">Cidades Protegidas</span></div>
+      <div class="divider"></div>
+      <div class="stat-item"><span class="val">99.9%</span><span class="lbl">Taxa de Sucesso</span></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">▼ DESLIZE PARA EXPLORAR</div>
+</div>

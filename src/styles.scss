@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold: #FFD700;
+  --gold-dim: #B8960C;
+  --red: #CC1616;
+  --red-bright: #FF2222;
+  --navy: #0A0E1A;
+  --navy-mid: #111827;
+  --navy-light: #1E2A3A;
+  --panel: rgba(14, 20, 36, 0.92);
+  --border: rgba(255, 215, 0, 0.18);
+  --text: #E8EAF0;
+  --text-muted: #8892A4;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-ui: 'Rajdhani', sans-serif;
+  --font-body: 'Exo 2', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--navy);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+input, select, button, a {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--gold);
+  color: #000;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }

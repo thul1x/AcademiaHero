@@ -1,0 +1,70 @@
+<div class="auth-page">
+  <div class="bg-grid"></div>
+  <div class="side-bar right"></div>
+
+  <div class="auth-card">
+    <div class="card-emblem">
+      <svg viewBox="0 0 60 60" fill="none">
+        <polygon points="30,3 39,21 59,24 44,38 48,57 30,47 12,57 16,38 1,24 21,21" fill="none" stroke="#CC1616" stroke-width="1.5"/>
+        <text x="30" y="36" text-anchor="middle" fill="#CC1616" font-size="16" font-family="Bebas Neue">R</text>
+      </svg>
+    </div>
+
+    <h2 class="card-title">RECRUTAMENTO</h2>
+    <p class="card-sub">Preencha os dados para obter sua licença</p>
+
+    <form (ngSubmit)="onRegister()" #regForm="ngForm">
+
+      <div class="field">
+        <label>NOME COMPLETO</label>
+        <div class="input-wrap">
+          <span class="icon">👤</span>
+          <input type="text" name="name" [(ngModel)]="form.name" placeholder="Ex: Peter Parker" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>E-MAIL GOVERNAMENTAL</label>
+        <div class="input-wrap">
+          <span class="icon">✉</span>
+          <input type="email" name="email" [(ngModel)]="form.email" placeholder="heroi@academia.com" required>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>SENHA SECRETA</label>
+          <div class="input-wrap">
+            <span class="icon">🔒</span>
+            <input [type]="showPwd ? 'text' : 'password'" name="password"
+                   [(ngModel)]="form.password" placeholder="Mín. 6 caracteres" required minlength="6">
+          </div>
+        </div>
+        <div class="field">
+          <label>CONFIRMAR SENHA</label>
+          <div class="input-wrap">
+            <span class="icon">🔑</span>
+            <input [type]="showPwd ? 'text' : 'password'" name="confirm"
+                   [(ngModel)]="form.confirm" placeholder="Repita a senha" required>
+          </div>
+        </div>
+      </div>
+
+      <div class="show-pwd-toggle">
+        <label class="toggle-label">
+          <input type="checkbox" [(ngModel)]="showPwd" name="showPwdCheck">
+          <span>Mostrar senhas</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-auth" routerLink="/login">
+        ⚡ FINALIZAR ALISTAMENTO
+      </button>
+
+    </form>
+
+    <div class="auth-footer">
+      Já possui cadastro? <a routerLink="/login">Voltar ao Login</a>
+    </div>
+  </div>
+</div>

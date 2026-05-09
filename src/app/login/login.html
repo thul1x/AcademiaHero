@@ -1,0 +1,49 @@
+<div class="auth-page">
+  <div class="bg-grid"></div>
+  <div class="side-bar"></div>
+
+  <div class="auth-card">
+    <div class="card-emblem">
+      <svg viewBox="0 0 60 60" fill="none">
+        <polygon points="30,3 39,21 59,24 44,38 48,57 30,47 12,57 16,38 1,24 21,21" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+        <text x="30" y="36" text-anchor="middle" fill="#FFD700" font-size="16" font-family="Bebas Neue">A</text>
+      </svg>
+    </div>
+
+    <h2 class="card-title">ACESSO RESTRITO</h2>
+    <p class="card-sub">Identifique-se para entrar na base</p>
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+
+      <div class="field">
+        <label>E-MAIL DO AGENTE</label>
+        <div class="input-wrap">
+          <span class="icon">✉</span>
+          <input type="email" name="email" [(ngModel)]="email"
+                 placeholder="agente@academia.com" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>CÓDIGO DE ACESSO</label>
+        <div class="input-wrap">
+          <span class="icon">🔒</span>
+          <input [type]="showPwd ? 'text' : 'password'" name="password" [(ngModel)]="password"
+                 placeholder="••••••••" required>
+          <button type="button" class="toggle-pwd" (click)="showPwd = !showPwd">
+            {{ showPwd ? '🙈' : '👁️' }}
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-auth" routerLink="/home">
+        AUTENTICAR ACESSO →
+      </button>
+
+    </form>
+
+    <div class="auth-footer">
+      Ainda não tem licença? <a routerLink="/register">Cadastre-se na Academia</a>
+    </div>
+  </div>
+</div>

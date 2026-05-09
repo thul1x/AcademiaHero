@@ -1,0 +1,97 @@
+<div class="home">
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">★</span>
+      <span class="logo-text">ACADEMIA DE HERÓIS</span>
+    </div>
+    <div class="nav-right">
+      <span class="agent-tag">AGENTE: <strong>RECRUTA</strong></span>
+      <a routerLink="/login" class="logout-btn">SAIR</a>
+    </div>
+  </nav>
+
+  <div class="content-wrap">
+
+    <!-- Welcome Banner -->
+    <section class="welcome-banner">
+      <div class="banner-text">
+        <h2>BASE DE OPERAÇÕES</h2>
+        <p>A segurança da cidade depende da nossa organização. Monitore os heróis ativos, consulte o ranking de bravura e registre novos talentos para a academia.</p>
+      </div>
+      <div class="banner-emblem">⚔️</div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card gold">
+        <span class="val">{{ heroService.totalHeroes() }}</span>
+        <span class="lbl">Heróis Registrados</span>
+      </div>
+      <div class="stat-card green">
+        <span class="val">{{ heroService.activeHeroes() }}</span>
+        <span class="lbl">Heróis Ativos</span>
+      </div>
+      <div class="stat-card red">
+        <span class="val">{{ heroService.topScore() }}</span>
+        <span class="lbl">Maior Pontuação</span>
+      </div>
+    </div>
+
+    <!-- Hero List -->
+    <div class="hero-panel">
+      <div class="panel-header">
+        <h3>RANKING DE HERÓIS</h3>
+        <a routerLink="/createhero" class="btn-register">＋ REGISTRAR HERÓI</a>
+      </div>
+
+      <div class="hero-list" *ngIf="heroes().length > 0; else emptyState">
+        <div class="hero-row header-row">
+          <span class="col-rank">#</span>
+          <span class="col-name">IDENTIDADE</span>
+          <span class="col-city">CIDADE</span>
+          <span class="col-power">PODER</span>
+          <span class="col-str">FORÇA</span>
+          <span class="col-status">STATUS</span>
+          <span class="col-score">PONTOS</span>
+        </div>
+
+        <div class="hero-row"
+             *ngFor="let hero of heroes(); let i = index"
+             [class.top-one]="i === 0"
+             [class.inactive-row]="hero.status === 'inativo'">
+          <span class="col-rank">
+            <span class="rank-badge" [class.gold]="i===0" [class.silver]="i===1" [class.bronze]="i===2">
+              {{ i === 0 ? '🏆' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1 }}
+            </span>
+          </span>
+          <span class="col-name">
+            <span class="hero-name">{{ hero.heroName }}</span>
+            <span class="real-name">{{ hero.realName }}</span>
+          </span>
+          <span class="col-city">{{ hero.city }}</span>
+          <span class="col-power"><span class="power-badge">{{ hero.power }}</span></span>
+          <span class="col-str">
+            <div class="strength-bar">
+              <div class="strength-fill" [style.width.%]="hero.strengthLevel * 10"></div>
+              <span class="strength-num">{{ hero.strengthLevel }}/10</span>
+            </div>
+          </span>
+          <span class="col-status">
+            <span class="status-dot" [class.active]="hero.status === 'ativo'"></span>
+            {{ hero.status | titlecase }}
+          </span>
+          <span class="col-score">
+            <span class="score-val">{{ hero.score | number }}</span>
+          </span>
+        </div>
+      </div>
+
+      <ng-template #emptyState>
+        <div class="empty-state">
+          <p>🛡️ Nenhum herói registrado ainda.<br>Seja o primeiro a se alistar!</p>
+        </div>
+      </ng-template>
+    </div>
+
+  </div>
+</div>

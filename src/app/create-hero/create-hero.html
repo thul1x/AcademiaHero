@@ -1,0 +1,95 @@
+<div class="create-page">
+  <div class="bg-grid"></div>
+
+  <div class="form-card">
+    <div class="card-header">
+      <a routerLink="/home" class="back-btn">← VOLTAR</a>
+      <div class="header-title">
+        <span class="header-icon">🛡️</span>
+        <div>
+          <h2>FICHA DE RECRUTAMENTO</h2>
+          <p>Preencha todos os dados do candidato</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success message -->
+    <div class="success-toast" *ngIf="success">
+      ✅ Herói arquivado com sucesso! Redirecionando...
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #heroForm="ngForm" novalidate>
+
+      <div class="form-grid">
+
+        <div class="field-group">
+          <label>Nome de Guerra <span class="req">*</span></label>
+          <input type="text" name="heroName" [(ngModel)]="form.heroName"
+                 placeholder="Ex: Capitão Trovão" required #heroNameRef="ngModel"
+                 [class.invalid]="heroNameRef.invalid && heroNameRef.touched">
+          <span class="field-error" *ngIf="heroNameRef.invalid && heroNameRef.touched">Campo obrigatório</span>
+        </div>
+
+        <div class="field-group">
+          <label>Identidade Secreta <span class="req">*</span></label>
+          <input type="text" name="realName" [(ngModel)]="form.realName"
+                 placeholder="Ex: Victor Hugo" required #realNameRef="ngModel"
+                 [class.invalid]="realNameRef.invalid && realNameRef.touched">
+          <span class="field-error" *ngIf="realNameRef.invalid && realNameRef.touched">Campo obrigatório</span>
+        </div>
+
+        <div class="field-group">
+          <label>Cidade de Operação <span class="req">*</span></label>
+          <input type="text" name="city" [(ngModel)]="form.city"
+                 placeholder="Ex: São Paulo" required #cityRef="ngModel"
+                 [class.invalid]="cityRef.invalid && cityRef.touched">
+          <span class="field-error" *ngIf="cityRef.invalid && cityRef.touched">Campo obrigatório</span>
+        </div>
+
+        <div class="field-group">
+          <label>Poder Principal <span class="req">*</span></label>
+          <input type="text" name="power" [(ngModel)]="form.power"
+                 placeholder="Ex: Teletransporte" required #powerRef="ngModel"
+                 [class.invalid]="powerRef.invalid && powerRef.touched">
+          <span class="field-error" *ngIf="powerRef.invalid && powerRef.touched">Campo obrigatório</span>
+        </div>
+
+        <div class="field-group full-col">
+          <label>Nível de Força: <strong class="level-badge">{{ form.strengthLevel }}/10</strong></label>
+          <div class="slider-wrap">
+            <span class="slider-label">1</span>
+            <input type="range" name="strengthLevel" [(ngModel)]="form.strengthLevel"
+                   min="1" max="10" class="range-slider">
+            <span class="slider-label">10</span>
+          </div>
+          <div class="range-track-display">
+            <div class="range-fill" [style.width.%]="(form.strengthLevel - 1) / 9 * 100"></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Status Operacional</label>
+          <select name="status" [(ngModel)]="form.status">
+            <option value="ativo">🟢 Ativo</option>
+            <option value="inativo">🔴 Inativo</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label>Pontuação Inicial</label>
+          <input type="number" name="score" [(ngModel)]="form.score"
+                 placeholder="0" min="0">
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/home" class="btn-cancel">CANCELAR</a>
+        <button type="submit" class="btn-submit" [disabled]="heroForm.invalid">
+          ⚡ ARQUIVAR HERÓI
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
